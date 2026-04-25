@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>Volunteer Registration</h2>
+
+  <form [formGroup]="volunteerForm" (ngSubmit)="submitForm()">
+
+    <!-- NAME -->
+    <input formControlName="name" placeholder="Name">
+    <small class="error"
+      *ngIf="(f['name'].touched || submitted) && f['name'].errors">
+      {{ getError('name') }}
+    </small>
+
+    <!-- CONTACT -->
+    <input type="tel" formControlName="contact" placeholder="Contact">
+    <small class="error"
+      *ngIf="(f['contact'].touched || submitted) && f['contact'].errors">
+      {{ getError('contact') }}
+    </small>
+
+    <!-- SKILLS -->
+    <input formControlName="skills" placeholder="Skills (e.g. doctor, driver)">
+    <small class="error"
+      *ngIf="(f['skills'].touched || submitted) && f['skills'].errors">
+      {{ getError('skills') }}
+    </small>
+
+    <button type="submit">Register</button>
+  </form>
+
+  <!-- LIST -->
+  <div *ngIf="volunteers.length >= 1" class="records-section">
+
+    <button class="clear-btn" (click)="clearData()">Clear All</button>
+
+    <h3>Registered Volunteers</h3>
+
+    <div *ngFor="let v of volunteers; let i = index" class="patient-card">
+      <b>{{i+1}}. {{v.name}}</b><br>
+      Contact: {{v.contact}} <br>
+      Skills: {{v.skills}} <br>
+      Assigned: {{v.assigned}} <br>
+      Time: {{v.time}}
+    </div>
+
+  </div>
+</div>

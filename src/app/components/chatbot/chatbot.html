@@ -1,0 +1,36 @@
+<div class="chat-container" [class.minimized]="isMinimized">
+
+  <!-- HEADER -->
+  <div class="chat-header">
+    <span class="title">
+      <span class="dot"></span>
+      NGO Assistant
+    </span>
+
+    <button class="toggle-btn" (click)="toggleChat()">
+      {{ isMinimized ? '⬆' : '—' }}
+    </button>
+  </div>
+
+  <!-- BODY -->
+  <div *ngIf="!isMinimized" class="chat-body">
+
+    <div class="chat-messages">
+      <div *ngFor="let msg of messages"
+           [ngClass]="msg.type === 'User' ? 'user-msg' : 'bot-msg'">
+        <span>{{msg.text}}</span>
+      </div>
+    </div>
+
+    <div class="chat-input">
+      <input 
+        [(ngModel)]="input" 
+        (keyup.enter)="send()" 
+        placeholder="Type your message..."
+      >
+      <button (click)="send()">➤</button>
+    </div>
+
+  </div>
+
+</div>

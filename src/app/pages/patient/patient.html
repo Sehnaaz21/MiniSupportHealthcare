@@ -1,0 +1,51 @@
+<div class="container">
+    <h2>Patient Support Form</h2>
+
+    <form [formGroup]="patientForm" (ngSubmit)="submitForm()">
+
+        <!-- NAME -->
+        <input formControlName="name" placeholder="Name" type="text">
+        <small class="error" *ngIf="(f['name'].touched || submitted) && f['name'].errors">
+            {{ getError('name') }}
+        </small>
+
+        <!-- CONTACT -->
+        <input type="tel" formControlName="contact" placeholder="Contact">
+        <small class="error" *ngIf="(f['contact'].touched || submitted) && f['contact'].errors">
+            {{ getError('contact') }}
+        </small>
+
+        <!-- PROBLEM -->
+        <input type="text" formControlName="problem" placeholder="Describe problem">
+        <small class="error" *ngIf="(f['problem'].touched || submitted) && f['problem'].errors">
+            {{ getError('problem') }}
+        </small>
+
+         <div class="btn-group">
+    <button type="submit">Submit</button>  <!-- ✅ inside form -->
+  </div>
+
+    </form>
+    
+
+<div *ngIf="patients.length >=1">
+
+  <button class="clear-btn" (click)="clearData()">Clear All</button>
+
+  <h3>Saved Patients</h3>
+
+  <div *ngFor="let p of patients; let i = index" class="patient-card">
+
+  <b>{{i+1}}. {{p.name}}</b> - {{p.priority}} <br>
+
+  {{p.problem}} <br>
+
+  <b>Assigned Volunteer:</b> {{p.assigned}} <br>
+
+  Status: {{p.status}} <br>
+  Time: {{p.time}}
+
+</div>
+
+</div>
+</div>

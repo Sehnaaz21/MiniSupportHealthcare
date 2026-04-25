@@ -1,0 +1,15 @@
+<div class="container">
+  <h2>Dashboard</h2>
+
+  <p>Total Patients: {{ total }}</p>
+  <p>High Priority Cases: {{ high }}</p>
+  <p>Total Volunteers: {{ volunteers }}</p>
+
+  <h3>Recent Requests</h3>
+
+  <div *ngFor="let p of recent">
+    {{p.name}} - {{p.priority}}
+  </div>
+
+  <button (click)="loadData()">Refresh</button>
+</div>

@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { Chatbot } from './components/chatbot/chatbot';
 
 @Component({
-  selector: 'app-root',
-  imports: [RouterOutlet],
+    selector: 'app-root',  
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, Chatbot],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
